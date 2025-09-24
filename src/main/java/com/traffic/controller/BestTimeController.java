@@ -31,7 +31,7 @@ public class BestTimeController {
     // Read by ID
     @GetMapping("/{id}")
     public ResponseEntity<BestTime> getBestTime(@PathVariable int id) {
-        return bestTimeRepository.findById(id)
+        return bestTimeRepository.findById((long) id)
                 .map(ResponseEntity::ok)
                 .orElse(ResponseEntity.notFound().build());
     }
@@ -39,7 +39,7 @@ public class BestTimeController {
     // Update
     @PutMapping("/{id}")
     public ResponseEntity<BestTime> updateBestTime(@PathVariable int id, @RequestBody BestTime b) {
-        return bestTimeRepository.findById(id)
+        return bestTimeRepository.findById((long) id)
                 .map(existing -> {
                     b.setId(id);
                     BestTime updated = bestTimeRepository.save(b);
@@ -51,7 +51,7 @@ public class BestTimeController {
     //  Delete
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> deleteBestTime(@PathVariable int id) {
-        return bestTimeRepository.findById(id)
+        return bestTimeRepository.findById((long) id)
                 .map(existing -> {
                     bestTimeRepository.deleteById(id);
                     return ResponseEntity.noContent().<Void>build();
